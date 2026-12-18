@@ -1,0 +1,50 @@
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #59647a;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.password-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.password-label-row label {
+  color: #59647a;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.forgot-password-link {
+  color: #6f5edc;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.forgot-password-link:hover,
+.forgot-password-link:focus-visible {
+  color: #5140bd;
+  text-decoration: underline;
+}
+
+.forgot-password-link:focus-visible {
+  outline: 2px solid #9488ed;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.form-success {
+  color: #318254;
+  background: #edf8f1;
+  border: 1px solid #d5efdf;
+  border-radius: 7px;
+  padding: 10px 12px;
+  font-size: 11px;
+}
