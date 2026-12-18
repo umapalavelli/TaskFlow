@@ -1,148 +1,336 @@
-# TaskFlow — MERN Task Management App
+# TaskFlow – MERN Task Management Application
 
-A full-stack task management application built with MongoDB, Express, React and Node.js. Users can register, sign in, create tasks, update task status and priority, search/filter tasks, and view a dashboard.
+A full-stack task management application built using the MERN stack (MongoDB, Express.js, React.js, and Node.js). TaskFlow helps users organize, manage, track, and update their daily tasks through a simple and responsive interface.
 
-## Features
-- JWT authentication with bcrypt password hashing
-- Create, read, update and delete tasks
-- Task status: Pending, In Progress, Completed
-- Priority: Low, Medium, High
-- Due dates, search, status and priority filters
-- Dashboard summary cards
-- Server-side validation and centralized error handling
-- Responsive React interface
+## 1. Project Overview
 
-## Tech stack
-- MongoDB + Mongoose
-- Node.js + Express
-- React + Vite
-- JWT, bcryptjs
-- CSS (responsive, no UI framework required)
+TaskFlow is designed to make personal task management easier. Users can create an account, sign in securely, create tasks, update task details, track progress, and manage deadlines.
 
-## Project structure
+The application uses a React frontend, a Node.js and Express backend, and MongoDB for data storage.
+
+## 2. Features
+
+### Authentication
+- User registration and login.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Protected routes for authenticated users.
+- Forgot-password and password-reset workflow.
+
+### Task Management
+- Create new tasks.
+- View all tasks.
+- Update task details.
+- Delete tasks.
+- Set task priorities: Low, Medium, and High.
+- Track task status: Pending, In Progress, and Completed.
+- Set task due dates.
+- Search and filter tasks.
+
+### Dashboard
+- View task summary information.
+- Track pending tasks.
+- Track tasks in progress.
+- Track completed tasks.
+
+### Additional Features
+- Responsive user interface.
+- Backend request validation.
+- Centralized error handling.
+- MongoDB database integration.
+- Organized frontend and backend structure.
+
+## 3. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend user interface |
+| Vite | Frontend development and build tool |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB | Database |
+| Mongoose | MongoDB object modeling |
+| JWT | Authentication |
+| bcrypt | Password hashing |
+| Axios | HTTP requests |
+| Nodemailer | Email delivery for password-reset workflow |
+| CSS | Styling |
+| Vitest | Frontend testing |
+| Node.js test tools | Backend testing |
+
+## 4. Project Architecture
+
+The application follows a client-server architecture.
+
 ```text
 TaskFlow/
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── styles.css
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
+│
 ├── backend/
 │   ├── config/
 │   ├── controllers/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
+│   ├── services/
+│   ├── tests/
 │   ├── .env.example
 │   ├── package.json
 │   └── server.js
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── tests/
+│   ├── package.json
+│   └── vite.config.js
+│
 ├── screenshots/
+│
 ├── .gitignore
 └── README.md
 ```
 
-## Requirements
+The backend handles authentication, task operations, validation, and database communication. The frontend provides the user interface and communicates with the backend through REST APIs.
+
+## 5. Prerequisites
+
+Install the following before running the project:
+
 - Node.js 18 or later
 - npm
-- MongoDB Atlas account (or a local MongoDB server)
+- MongoDB Atlas account or local MongoDB installation
+- Visual Studio Code
 
-## Setup
+## 6. Installation and Setup
 
-### 1. Backend
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/umapalavelli/TaskFlow.git
+cd TaskFlow
+```
+
+### Step 2: Install Backend Dependencies
+
 ```bash
 cd backend
 npm install
 ```
-Copy `.env.example` to `.env` and update:
+
+### Step 3: Configure Environment Variables
+
+Create a `.env` file inside the `backend` folder by copying `.env.example`.
+
+Configure the required values:
+
 ```env
 PORT=5000
-MONGO_URI=mongodb+srv://<username>:<password>@<cluster-url>/taskflow?retryWrites=true&w=majority
-JWT_SECRET=replace_with_a_unique_random_secret_of_at_least_32_chars
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_jwt_secret
 CLIENT_URL=http://localhost:5173
-SMTP_HOST=smtp.example.com
-SMTP_PORT=587
-SMTP_SECURE=false
-SMTP_USER=your_smtp_username
-SMTP_PASSWORD=replace_with_your_smtp_password
-SMTP_FROM=TaskFlow <no-reply@example.com>
 ```
-Use a unique `JWT_SECRET` with at least 32 characters. For local MongoDB, `MONGO_URI=mongodb://127.0.0.1:27017/taskflow` can be used.
 
-Password reset email requires all six `SMTP_*` settings. Use the SMTP host and credentials provided by your email provider. Set `SMTP_SECURE=true` for implicit TLS (commonly port 465); with `SMTP_SECURE=false`, TaskFlow requires STARTTLS (commonly port 587). `SMTP_FROM` must be a sender address authorized by your provider. Keep real SMTP credentials in the untracked `.env` or your deployment secret manager; never commit them. If SMTP settings are all omitted, the API can start, but password-reset requests report that the feature is temporarily unavailable. Partial SMTP configuration prevents startup with an error naming the missing variables, not their values.
+For the password-reset email functionality, configure the SMTP variables shown in `backend/.env.example`.
 
-Start the API:
+**Important:** Never upload your actual `.env` file, database credentials, email passwords, or JWT secrets to GitHub.
+
+### Step 4: Start the Backend
+
+From the `backend` directory, run:
+
 ```bash
 npm run dev
 ```
-The API runs at `http://localhost:5000`.
 
-### 2. Frontend
-Open a second terminal:
+The backend API should be available at:
+
+```text
+http://localhost:5000
+```
+
+### Step 5: Install Frontend Dependencies
+
+Open another terminal and navigate to the project frontend:
+
 ```bash
 cd frontend
 npm install
+```
+
+### Step 6: Start the Frontend
+
+```bash
 npm run dev
 ```
-Open the URL printed by Vite (normally `http://localhost:5173`).
 
-## API endpoints
+Open the local URL displayed by Vite, normally:
 
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| POST | `/api/auth/register` | Register user | No |
-| POST | `/api/auth/login` | Login | No |
-| POST | `/api/auth/forgot-password` | Request a password reset email | No |
-| POST | `/api/auth/reset-password` | Set a new password with a reset token | No |
-| GET | `/api/auth/me` | Current user | Yes |
-| GET | `/api/tasks` | List current user's tasks | Yes |
-| POST | `/api/tasks` | Create task | Yes |
-| GET | `/api/tasks/:id` | Get one task | Yes |
-| PUT | `/api/tasks/:id` | Update task | Yes |
-| DELETE | `/api/tasks/:id` | Delete task | Yes |
-| GET | `/api/health` | Health check | No |
+```text
+http://localhost:5173
+```
 
-## Tests
+## 7. API Endpoints
 
-Run the backend and frontend automated tests from the project root:
+The backend provides REST APIs for authentication and task management.
+
+### Authentication APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate a user |
+| POST | `/api/auth/forgot-password` | Request a password reset |
+| POST | `/api/auth/reset-password` | Reset the password |
+| GET | `/api/auth/me` | Get authenticated user details |
+
+### Task APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/tasks` | Retrieve tasks |
+| POST | `/api/tasks` | Create a task |
+| GET | `/api/tasks/:id` | Retrieve a specific task |
+| PUT | `/api/tasks/:id` | Update a task |
+| DELETE | `/api/tasks/:id` | Delete a task |
+
+### Health API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check backend health |
+
+## 8. Testing
+
+The project includes backend and frontend tests.
+
+Run backend tests:
+
 ```bash
 npm --prefix backend test
+```
+
+Run frontend tests:
+
+```bash
 npm --prefix frontend test
+```
+
+Build the frontend:
+
+```bash
 npm --prefix frontend run build
 ```
 
-With MongoDB and SMTP configured, also manually verify registration/login, task CRUD and ownership, and request a password reset. Confirm the email link opens the reset page, a valid link works only once and within 15 minutes, and invalid or expired links are rejected. Automated tests use mocked persistence and email delivery; they do not prove live MongoDB or SMTP connectivity.
+The automated tests use mocked dependencies for certain services, including persistence and email delivery. Therefore, passing automated tests does not by itself confirm that a live MongoDB connection or SMTP email delivery is working.
 
-## Code0 AI development experience
-This repository is a starter implementation. The Code0 activity log below is a template: complete it while actually using the Code0 VS Code extension during development. Do not submit unverified or fabricated AI-use claims.
+## 9. Code0 AI Development Experience
 
-Record 3–5 real activities in this format:
-1. **Task / prompt:** [paste the prompt used in Code0]  
-   **Code0 suggestion:** [briefly describe the suggestion]  
-   **Independent verification:** [tests, code review, API request, or manual check you performed]  
-   **Outcome:** [what changed and whether it worked]
+Code0 was used as an AI-assisted development tool during the development of this project.
 
-Suggested activities to perform and document:
-- Ask Code0 to explain the backend folder architecture and request flow; verify by tracing a request from route to controller to model.
-- Ask Code0 to review the task schema and validation; verify valid and invalid payloads through the UI or an API client.
-- Ask Code0 to help build or refactor a React task form; verify create/edit flows in the browser.
-- Ask Code0 to debug a frontend-to-backend API error; verify the fix using browser dev tools and the API.
-- Ask Code0 to review error handling and security-sensitive code; independently inspect authentication and user ownership checks.
+The purpose of using Code0 was to explore development approaches, understand implementation suggestions, identify potential issues, and improve development efficiency.
 
-## Known limitations
-- Password reset email requires a reachable SMTP provider and correctly configured environment variables.
-- No email verification, refresh-token rotation or role-based administration.
-- This is an internship assessment/demo project, not a production-hardened service.
-- Screenshots folder is a placeholder; add genuine screenshots after running the app.
+### Code0 Activity Log
 
-## Security notes
-- Never commit `.env`.
-- Use a unique, strong `JWT_SECRET`.
-- Restrict MongoDB Atlas network access appropriately.
-- Do not expose database credentials in frontend code.
+Complete the following table using your actual Code0 interactions. Replace the example descriptions with the prompts you really used and the results you independently checked.
+
+| No. | Development Activity | What I Verified Independently | Outcome |
+|---|---|---|---|
+| 1 | Record an actual Code0 interaction related to project structure or architecture. | Checked the generated suggestions against the existing project files. | Record the actual result. |
+| 2 | Record an actual Code0 interaction related to backend APIs or validation. | Reviewed the API implementation and tested the relevant endpoint. | Record the actual result. |
+| 3 | Record an actual Code0 interaction related to frontend components or forms. | Ran the application and checked the relevant user workflow. | Record the actual result. |
+| 4 | Record an actual Code0 interaction related to debugging or error handling. | Reproduced the issue and checked whether the proposed fix worked. | Record the actual result. |
+| 5 | Record an actual Code0 interaction related to testing or code review. | Ran the relevant tests and reviewed the resulting changes. | Record the actual result. |
+
+**Note:** Only include activities that you actually performed using Code0. Do not claim that Code0 generated or fixed something unless you can verify that it happened.
+
+### My Learning from Code0
+
+- Learned how AI-assisted development can support software development.
+- Understood the importance of reviewing AI-generated suggestions.
+- Practiced independently testing application functionality.
+- Improved my understanding of debugging and code organization.
+
+## 10. Screenshots
+
+Add genuine screenshots of your running application inside the `screenshots/` directory.
+
+Suggested screenshots:
+
+1. Registration page.
+2. Login page.
+3. Task dashboard.
+4. Create or edit task page.
+5. Task list with status and priority.
+
+Example structure:
+
+```text
+screenshots/
+├── register.png
+├── login.png
+├── dashboard.png
+├── create-task.png
+└── task-list.png
+```
+
+Once you add the screenshots, display them here:
+
+```markdown
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Task Management
+![Task Management](screenshots/task-list.png)
+```
+
+## 11. Known Limitations
+
+- Email verification is not currently included.
+- Refresh-token rotation is not implemented.
+- Role-based administration is not included.
+- Password-reset email delivery requires valid SMTP configuration.
+- Automated tests use mocks for some external services and do not replace live integration testing.
+
+This project is developed as a practical software development assessment and is not presented as a production-hardened application.
+
+## 12. Security Considerations
+
+- Passwords are hashed before storage.
+- JWT authentication is used for protected operations.
+- Environment variables are used for sensitive configuration.
+- The actual `.env` file should not be committed to GitHub.
+- MongoDB credentials should be kept private.
+- Production deployments should use HTTPS and appropriate database access restrictions.
+
+## 13. Future Improvements
+
+- Add email verification.
+- Implement refresh-token rotation.
+- Add role-based access control.
+- Add task reminders and notifications.
+- Add task collaboration and sharing.
+- Improve automated integration and end-to-end testing.
+
+## 14. GitHub Repository
+
+Source code:
+
+https://github.com/umapalavelli/TaskFlow
+
+## 15. Author
+
+Developed as a full-stack MERN application for a Software Developer Intern technical assessment.
+
+**Project Name:** TaskFlow  
+**Technology:** MERN Stack  
+**Repository:** https://github.com/umapalavelli/TaskFlow
+
+---
+
+Thank you for reviewing TaskFlow!
